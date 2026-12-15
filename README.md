@@ -2,6 +2,8 @@
 
 ![Chart](images/titles_added_per_year.png)
 
+Kaggle Notebook: https://www.kaggle.com/code/reddreddington/notebook-netflix-catalog-analysis
+
 ## PROBLEM
 
 Netflix contains thousands of Movies and TV Shows from different countries, years, and audience categories.
