@@ -264,3 +264,23 @@ Possible extensions:
 
  AI Engineer Journey
 
+
+
+## COMMUNITY FEEDBACK AND IMPROVEMENTS
+
+### Feedback Received
+
+No external feedback recorded yet.
+
+## Self-Review
+
+ - Verified statistical findings.
+ - Checked notebook reproducibility.
+ - Reviewed limitations and conclusions.
+ - Confirmed the project documentation is understandable.
+
+## Future Improvements
+
+ - Improve visual storytelling.
+ - Expand statistical analysis.
+ - Explore additional datasets.
