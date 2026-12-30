@@ -50,6 +50,37 @@ The dataset includes:
 
 
 
+## DATA DEFINITIONS AND ASSUMPTIONS
+
+### Important Dataset Fields
+
+- `type`: Identifies whether a title is a Movie or TV Show.
+- `release_year`: Year the title was originally released.
+- `date_added`: Date the title was added to Netflix.
+- `rating`: Content maturity classification.
+- `country`: Country or countries associated with a title.
+- `duration`: Movie runtime or number of TV Show seasons.
+- `listed_in`: Categories or genres assigned to a title.
+
+### Data Cleaning Decisions
+
+- Duplicate records were checked and removed.
+- Missing director, cast, country, and rating values were replaced with "Unknown".
+- Date values were converted into datetime format.
+- Misplaced duration values were corrected.
+- Movie durations and TV Show seasons were separated into numerical values and units.
+- Additional columns were created to support analysis.
+
+### Analytical Assumptions
+
+- Each dataset record represents one catalog title.
+- Content additions are measured using `date_added`.
+- Release years represent original release dates, not Netflix addition dates.
+- Country counts represent catalog associations rather than production volume.
+- The dataset does not provide viewership or audience engagement statistics.
+
+
+
 ## METHODS
 
 ### Data Cleaning
@@ -67,7 +98,7 @@ Examples:
 
 `year_added`
 `years_to_netflix`
-`duration_minutes`
+`duration_value`
 
 
 ### ETL Pipeline
@@ -76,11 +107,12 @@ The cleaned data was loaded into PostgreSQL using:
 - SQLAlchemy
 - Psycopg
 - PostgreSQL
-- Pipeline steps:
 
-- Extract
-- Transform
-- Load
+The pipeline follows three stages:
+
+1. Extract
+2. Transform
+3. Load
 
 
 ### Analysis Techniques
@@ -157,13 +189,9 @@ The median title appeared on Netflix approximately one year after its release.
 ## LIMITATIONS
 
 1.The dataset contains title counts rather than popularity metrics.
-
 2.Country information may contain multiple countries for one title.
-
 3.Some source records required cleaning.
-
 4.Correlation does not imply causation.
-
 5.The final year may contain incomplete data.
 
 
@@ -189,10 +217,10 @@ The median title appeared on Netflix approximately one year after its release.
 
  Place it in:
 
- `pandas/`
+ `netflix-catalog-analysis/`
 
 5. Run the Entire Analysis
- ```python pandas/reproduce.py```
+ ```python reproduce.py```
 
  This automatically:
 
@@ -203,10 +231,10 @@ The median title appeared on Netflix approximately one year after its release.
  - Generates an HTML report
  - Output:
 
- `pandas/netflix_report.html`
+ `netflix_report.html`
 
 6. Optional: Load into PostgreSQL
- ```python pandas/reproduce.py --with-db```
+ ```python reproduce.py --with-db```
 
  Before running this option:
 
@@ -232,18 +260,28 @@ The median title appeared on Netflix approximately one year after its release.
 
 ## PROJECT STRUCTURE
 
+
 ```text
-pandas/
+netflix-catalog-analysis/
 │
-├── netflix_main_analysis.ipynb
-├── reproduce.py
-├── netflix_titles.csv
-├── netflix_clean.csv
-├── netflix_report.html
+├── images/
+├── pipeline/
+├── sql/
+│
+├── .env.example
+├── .gitignore
 ├── clean_netflix.py
-├── clean_eda.py
-└── README.md
+├── image-1.png
+├── image.png
+├── netflix_clean.csv
+├── netflix_main_analysis.ipynb
+├── netflix_report.html
+├── netflix_titles.csv
+├── README.md
+├── reproduce.py
+└── requirements.txt
 ```
+
 
 ## FUTURE WORK
 
@@ -270,17 +308,34 @@ Possible extensions:
 
 ### Feedback Received
 
-No external feedback recorded yet.
+Following publication on Zindi, community member AWEsome639 provided constructive feedback on the project.
 
-## Self-Review
+The recommendations included:
 
- - Verified statistical findings.
- - Checked notebook reproducibility.
- - Reviewed limitations and conclusions.
- - Confirmed the project documentation is understandable.
+- Clearly documenting dataset definitions and assumptions.
+- Explaining how duplicates and missing values were handled.
+- Exploring trends in release years, genres, and age ratings.
+- Comparing patterns between Movies and TV Shows.
+- Considering director and cast relationships.
+- Maintaining reproducibility across notebook sections.
+- Clearly communicating dataset limitations.
 
-## Future Improvements
+### Improvements Identified
 
- - Improve visual storytelling.
- - Expand statistical analysis.
- - Explore additional datasets.
+The feedback highlighted opportunities to strengthen the project's documentation and analytical depth.
+
+Priority improvements include:
+
+1. Expanding the explanation of data cleaning decisions.
+2. Documenting assumptions used during analysis.
+3. Reviewing existing visualizations for clarity.
+4. Ensuring notebook charts can be reproduced independently.
+
+### Future Improvements
+
+- Genre distribution analysis.
+- Director and cast relationships.
+- Additional Movie vs TV Show comparisons.
+- Improved visual storytelling.
+- Expanded statistical analysis.
+
